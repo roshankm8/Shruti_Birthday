@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0918" />
+  <title>Happy Birthday, Shruti ✨</title>
+
+  <!-- Google Fonts: Romantic Script + Editorial Serif + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Shared SVG ClipPath for True Frosted-Glass Heart Shapes -->
+  <svg width="0" height="0" class="sr-svg-defs" aria-hidden="true">
+    <defs>
+      <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.50 0.94 C 0.42 0.87, 0.04 0.62, 0.04 0.34 C 0.04 0.14, 0.18 0.04, 0.34 0.08 C 0.42 0.10, 0.47 0.16, 0.50 0.23 C 0.53 0.16, 0.58 0.10, 0.66 0.08 C 0.82 0.04, 0.96 0.14, 0.96 0.34 C 0.96 0.62, 0.58 0.87, 0.50 0.94 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Ambient Floating Particles Background -->
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+  <!-- Celebration Confetti / Sparkles Overlay -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Top Controls (Back Button on Page 2 + Music Toggle) -->
+  <header class="floating-controls">
+    <button
+      id="back-btn"
+      class="glass-pill-btn back-btn is-hidden"
+      type="button"
+      aria-label="Go back to main birthday page"
+    >
+      <span class="btn-arrow" aria-hidden="true">←</span>
+      <span id="back-btn-label">Back</span>
+    </button>
+
+    <button
+      id="music-toggle-btn"
+      class="glass-circle-btn music-btn is-hidden"
+      type="button"
+      aria-label="Mute background music"
+      aria-pressed="false"
+      title="Toggle music"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <svg class="icon-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Background Audio Element -->
+  <audio id="bg-audio" loop preload="auto"></audio>
+
+  <!-- =========================================================
+       PAGE 1: MAIN BIRTHDAY EXPERIENCE
+       ========================================================= -->
+  <main id="page-1" class="page page-active">
+    <!-- 1. Interactive Arrow-to-Heart Intro (Full-Screen Hero) -->
+    <section id="hero-section" class="hero-section" aria-label="Birthday Introduction">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <p id="hero-eyebrow" class="hero-eyebrow"></p>
+
+        <!-- Interactive SVG Stage: Glowing Heart + Cupid's Arrow -->
+        <div class="hero-stage" id="hero-stage">
+          <svg
+            class="hero-svg"
+            viewBox="0 0 420 310"
+            role="img"
+            aria-label="Glowing romantic heart with Cupid's arrow"
+          >
+            <defs>
+              <!-- Glowing Rose-Crimson Heart Gradient -->
+              <radialGradient id="heartFillGrad" cx="38%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#ffb8cc" />
+                <stop offset="35%" stop-color="#ec5b86" />
+                <stop offset="78%" stop-color="#9e1c4a" />
+                <stop offset="100%" stop-color="#5a0c2c" />
+              </radialGradient>
+
+              <!-- Glossy Inner Specular Highlight -->
+              <linearGradient id="heartShineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.55)" />
+                <stop offset="45%" stop-color="rgba(255,214,224,0.12)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+              </linearGradient>
+
+              <!-- Gold Gradient for Cupid's Arrow -->
+              <linearGradient id="goldArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c98e41" />
+                <stop offset="45%" stop-color="#ffe7a8" />
+                <stop offset="75%" stop-color="#f2c46d" />
+                <stop offset="100%" stop-color="#fff2c8" />
+              </linearGradient>
+
+              <!-- Soft Feather Gradient -->
+              <linearGradient id="featherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffd9e6" />
+                <stop offset="100%" stop-color="#f4a2bc" />
+              </linearGradient>
+
+              <!-- Soft Glow Filter -->
+              <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Clip path so pierced arrow tip emerges cleanly out the top-right -->
+              <clipPath id="heartFrontMask">
+                <rect x="0" y="0" width="218" height="310" />
+              </clipPath>
+            </defs>
+
+            <!-- Impact Shockwave Rings (animated on pierce) -->
+            <circle class="impact-ring ring-1" cx="215" cy="128" r="46" />
+            <circle class="impact-ring ring-2" cx="215" cy="128" r="46" />
+
+            <!-- Ambient Back Halo behind Heart -->
+            <ellipse class="heart-halo" cx="215" cy="134" rx="88" ry="82" />
+
+            <!-- Pierced Arrow Tip Layer (behind upper-right edge of heart, emerges on impact) -->
+            <g transform="translate(215, 128) rotate(-40)">
+              <g class="arrow-flight arrow-tip-back">
+                <line x1="25" y1="0" x2="88" y2="0" stroke="url(#goldArrowGrad)" stroke-width="4.5" stroke-linecap="round" />
+                <!-- Heart-shaped Golden Arrowhead -->
+                <path
+                  d="M 106 0 L 82 -12 C 86 -5, 86 5, 82 12 Z"
+                  fill="url(#goldArrowGrad)"
+                  filter="url(#softGlow)"
+                />
+              </g>
+            </g>
+
+            <!-- Main Glowing Heart -->
+            <g class="hero-heart-group" transform="translate(215, 132)">
+              <g class="hero-heart-pulse">
+                <path
+                  class="hero-heart-shape"
+                  d="M 0 74 C -14 62, -82 16, -82 -34 C -82 -68, -56 -88, -28 -81 C -14 -77, -5 -66, 0 -54 C 5 -66, 14 -77, 28 -81 C 56 -88, 82 -68, 82 -34 C 82 16, 14 62, 0 74 Z"
+                  fill="url(#heartFillGrad)"
+                  stroke="rgba(255, 224, 232, 0.55)"
+                  stroke-width="2"
+                  filter="url(#softGlow)"
+                />
+                <!-- Subtle Gloss Highlight -->
+                <path
+                  d="M -54 -44 C -48 -64, -26 -72, -12 -64 C -26 -58, -40 -42, -44 -20 C -50 -26, -56 -34, -54 -44 Z"
+                  fill="url(#heartShineGrad)"
+                />
+                <!-- Sparkle Glint -->
+                <path
+                  class="heart-glint"
+                  d="M -38 -48 L -35 -39 L -26 -36 L -35 -33 L -38 -24 L -41 -33 L -50 -36 L -41 -39 Z"
+                  fill="#fff7e2"
+                  opacity="0.88"
+                />
+              </g>
+            </g>
+
+            <!-- Interactive Cupid's Arrow (front shaft + feathers + generous touch target) -->
+            <g transform="translate(215, 128) rotate(-40)">
+              <g
+                id="cupid-arrow"
+                class="arrow-flight arrow-interactive"
+                role="button"
+                tabindex="0"
+                aria-label="Tap the arrow to start Shruti's birthday surprise"
+              >
+                <!-- Generous invisible touch hit area (mobile friendly) -->
+                <rect x="-118" y="-36" width="230" height="72" fill="transparent" />
+
+                <!-- Feathered Fletching -->
+                <path d="M -98 0 L -74 -15 L -60 -15 L -80 0 L -60 15 L -74 15 Z" fill="url(#featherGrad)" opacity="0.95" />
+                <path d="M -82 0 L -60 -12 L -48 -12 L -66 0 L -48 12 L -60 12 Z" fill="url(#goldArrowGrad)" opacity="0.85" />
+
+                <!-- Arrow Shaft (front half stops at heart center so it looks truly embedded) -->
+                <line x1="-90" y1="0" x2="10" y2="0" stroke="url(#goldArrowGrad)" stroke-width="4.5" stroke-linecap="round" />
+
+                <!-- Arrowhead visible before impact (fades right as back tip emerges) -->
+                <g class="arrow-front-tip">
+                  <line x1="10" y1="0" x2="88" y2="0" stroke="url(#goldArrowGrad)" stroke-width="4.5" stroke-linecap="round" />
+                  <path
+                    d="M 106 0 L 82 -12 C 86 -5, 86 5, 82 12 Z"
+                    fill="url(#goldArrowGrad)"
+                    filter="url(#softGlow)"
+                  />
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Pulsing Prompt Button (also triggers the arrow for effortless mobile tapping) -->
+        <button id="tap-prompt-btn" class="tap-prompt-btn" type="button">
+          <span class="prompt-dot" aria-hidden="true"></span>
+          <span id="tap-prompt-text">Tap the arrow</span>
+        </button>
+
+        <!-- Glowing Birthday Reveal (Hidden until arrow pierces heart) -->
+        <div id="hero-reveal" class="hero-reveal" aria-live="polite">
+          <h1 id="hero-title" class="hero-title"></h1>
+          <p id="hero-subtitle" class="hero-subtitle"></p>
+          <a href="#quotes-section" id="scroll-cue" class="scroll-cue" aria-label="Scroll down to your birthday messages">
+            <span>Scroll to unfold your wishes</span>
+            <span class="scroll-chevron" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rest of Page 1 (Smoothly revealed after the hero animation) -->
+    <div id="page1-content" class="page1-content is-locked">
+      <!-- 2. Glassmorphic Heart Quotes Section -->
+      <section id="quotes-section" class="section-block quotes-section">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">Little Pieces of My Heart</span>
+          <h2 id="quotes-heading" class="section-heading"></h2>
+          <p id="quotes-subheading" class="section-subheading"></p>
+        </div>
+
+        <div id="hearts-grid" class="hearts-grid" aria-label="Romantic birthday notes">
+          <!-- Populated dynamically from CONFIG.heartQuotes -->
+        </div>
+      </section>
+
+      <!-- 3. Middle Section: Swipeable Photo Gallery -->
+      <section id="gallery-section" class="section-block gallery-section">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">Captured Moments</span>
+          <h2 id="gallery-heading" class="section-heading"></h2>
+          <p id="gallery-subheading" class="section-subheading"></p>
+        </div>
+
+        <div class="carousel-wrapper reveal-on-scroll" id="photo-carousel">
+          <div class="carousel-stage">
+            <button
+              id="carousel-prev"
+              class="carousel-nav-btn carousel-prev"
+              type="button"
+              aria-label="Previous photo"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div class="carousel-viewport" id="carousel-viewport">
+              <div class="carousel-track" id="carousel-track">
+                <!-- Populated dynamically from CONFIG.photos -->
+              </div>
+            </div>
+
+            <button
+              id="carousel-next"
+              class="carousel-nav-btn carousel-next"
+              type="button"
+              aria-label="Next photo"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="carousel-footer">
+            <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Choose a photo"></div>
+            <p id="carousel-counter" class="carousel-counter" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Transition Button to Page 2 -->
+      <section class="section-block next-surprise-section reveal-on-scroll">
+        <div class="next-surprise-card">
+          <p id="next-surprise-lead" class="next-surprise-lead"></p>
+          <button id="go-to-page2-btn" class="surprise-cta-btn" type="button">
+            <span id="next-btn-label">Open Your Next Surprise</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 2: VIDEO & ROMANTIC FINALE
+       ========================================================= -->
+  <section id="page-2" class="page page-two" aria-hidden="true">
+    <div class="page2-container">
+      <!-- 1. Dedicated Video Section -->
+      <div class="section-header page2-header">
+        <span class="section-tag">Just For You</span>
+        <h2 id="video-heading" class="section-heading"></h2>
+        <p id="video-subheading" class="section-subheading"></p>
+      </div>
+
+      <div class="video-frame-card">
+        <div class="video-aspect-shell">
+          <video
+            id="birthday-video"
+            class="birthday-video"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+
+          <!-- Clean Fallback Shown Only If assets/video.mp4 Is Missing -->
+          <div id="video-fallback" class="video-fallback is-hidden">
+            <div class="video-fallback-icon" aria-hidden="true">🎬</div>
+            <p class="video-fallback-title">Your Special Video Goes Here</p>
+            <p class="video-fallback-desc">
+              Drop your video into <code>assets/video.mp4</code> to play it right inside this frame.
+            </p>
+          </div>
+        </div>
+        <p class="video-music-hint">Background music gently pauses while the video plays.</p>
+      </div>
+
+      <!-- 2. Romantic Quotes & Surprise Teaser -->
+      <div class="finale-quotes-block" id="finale-quotes">
+        <!-- Populated dynamically from CONFIG.closingQuotes -->
+      </div>
+
+      <div class="teaser-card-wrap">
+        <div class="teaser-glass-card">
+          <span class="teaser-sparkle" aria-hidden="true">✦</span>
+          <p id="teaser-text" class="teaser-text"></p>
+          <span class="teaser-sparkle" aria-hidden="true">✦</span>
+        </div>
+      </div>
+
+      <footer class="romantic-footer">
+        <p id="footer-signature"></p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FROSTED-GLASS MODAL FOR EXPANDING HEART QUOTES
+       ========================================================= -->
+  <div
+    id="quote-modal"
+    class="quote-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-glass-card">
+      <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="Close note">
+        ✕
+      </button>
+      <div class="modal-heart-badge" aria-hidden="true">♥</div>
+      <p id="modal-index" class="modal-index"></p>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-body" class="modal-body"></p>
+      <div class="modal-nav">
+        <button id="modal-prev-btn" class="modal-nav-btn" type="button">← Previous</button>
+        <button id="modal-next-btn" class="modal-nav-btn" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
